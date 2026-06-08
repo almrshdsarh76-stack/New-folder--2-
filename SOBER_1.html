@@ -1,0 +1,141 @@
+
+<?php 
+// هذا هو الكود الصغير في أول سطر بالصفحة يربط قاعدة البيانات
+include('db_connect.php'); 
+
+$cart_count_res = mysqli_query($conn, "SELECT SUM(quantity) as total_qty FROM cart");
+$cart_count_row = mysqli_fetch_assoc($cart_count_res);
+$total_items = $cart_count_row['total_qty'] ? $cart_count_row['total_qty'] : '0';
+?>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سوبر ماركت سارة أونلاين</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>سوبر ماركت سارة أونلاين | الصفحة الرئيسية</title>
+    
+    <link rel="icon" type="image/png" href="amagg/S.png">
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo-container">
+            <span class="logo-icon">🛒</span>
+            <div class="logo-text">
+                <h1 class="brand-name">سارة</h1>
+                <p class="brand-sub">سوبر ماركت أونلاين</p>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <div class="dropdown">
+                <div class="nav-item active">
+                    <i class="fas fa-th-large"></i> الأقسام الرئيسية
+                </div>
+                <div class="dropdown-content">
+                    <a href="#candy" class="item-candy"><i class="fas fa-cookie-bite"></i> قسم السكاكر والبطاطس</a>
+                    <a href="#vegetables" class="item-veg"><i class="fas fa-carrot"></i> قسم الخضروات</a>
+                    <a href="#fruits" class="item-fruits"><i class="fas fa-apple-alt"></i> قسم الفواكه</a>
+                    <a href="#dairy" class="item-dairy"><i class="fas fa-cheese"></i> قسم الألبان والأجبان</a>
+                    <a href="#bakery" class="item-bakery"><i class="fas fa-bread-slice"></i> قسم المخبوزات والمعجنات</a>
+                    <a href="#grocery" class="item-grocery"><i class="fas fa-mortar-pestle"></i> قسم المواد الغذائية والبقالة</a>
+                    <a href="#meats" class="item-meats"><i class="fas fa-drumstick-bite"></i> قسم اللحوم والدواجن</a>
+                    <a href="#drinks" class="item-drinks"><i class="fas fa-blender"></i> قسم العصائر والمشروبات</a>
+                    <a href="#frozen" class="item-frozen"><i class="fas fa-snowflake"></i> قسم الأطعمة المجمدة</a>
+                    <a href="#cleaning" class="item-cleaning"><i class="fas fa-pump-soap"></i> قسم المنظفات والعناية</a>
+                </div>
+            </div>
+
+            <a href="#delivery-info" class="nav-item"><i class="fas fa-map-marked-alt"></i> حساب التوصيل الذكي</a>
+            <a href="#about" class="nav-item"><i class="fas fa-store"></i> عن بقالتنا</a>
+        </nav>
+
+        <div class="cart-container">
+          <a href="cart.php" class="cart-btn"></a>
+                <div class="cart-wrapper">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span id="cart-count">0</span>
+                </div>
+                <span class="cart-text">سلة المشتريات</span>
+            </a>
+        </div>
+    </header>
+
+    <section id="candy" class="store-section"><h2 class="section-title"><i class="fas fa-cookie-bite"></i> قسم السكاكر والبطاطس</h2></section>
+    <section id="vegetables" class="store-section"><h2 class="section-title"><i class="fas fa-carrot"></i> قسم الخضروات</h2></section>
+    <section id="fruits" class="store-section"><h2 class="section-title"><i class="fas fa-apple-alt"></i> قسم الفواكه</h2></section>
+    <section id="dairy" class="store-section"><h2 class="section-title"><i class="fas fa-cheese"></i> قسم الألبان والأجبان</h2></section>
+    <section id="bakery" class="store-section"><h2 class="section-title"><i class="fas fa-bread-slice"></i> قسم المخبوزات والمعجنات</h2></section>
+    <section id="grocery" class="store-section"><h2 class="section-title"><i class="fas fa-mortar-pestle"></i> قسم المواد الغذائية والبقالة الجافة</h2></section>
+    <section id="meats" class="store-section"><h2 class="section-title"><i class="fas fa-drumstick-bite"></i> قسم اللحوم والدواجن الطازجة</h2></section>
+    <section id="drinks" class="store-section"><h2 class="section-title"><i class="fas fa-blender"></i> قسم العصائر والمشروبات</h2></section>
+    <section id="frozen" class="store-section"><h2 class="section-title"><i class="fas fa-snowflake"></i> قسم الأطعمة والمجمدات</h2></section>
+    <section id="cleaning" class="store-section"><h2 class="section-title"><i class="fas fa-pump-soap"></i> قسم المنظفات وأدوات العناية</h2></section>
+
+    <section id="delivery-info" class="delivery-section">
+        <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> حساب التوصيل الذكي وبيانات الزبون</h2>
+        
+        <div class="form-container">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); showOrderSuccess();">
+                
+                <div class="form-group">
+                    <label for="customer-name"><i class="fas fa-user"></i> الاسم الكامل:</label>
+                    <input type="text" id="customer-name" class="form-control" placeholder="اكتب اسمك الثلاثي هنا" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-region"><i class="fas fa-map-marker-alt"></i> المنطقة / المديرية:</label>
+                    <input type="text" id="customer-region" class="form-control" placeholder="مثال: حدة، الأصبحي، الروضة..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customer-street"><i class="fas fa-home"></i> الحارة / الشارع / أقرب معلم:</label>
+                    <input type="text" id="customer-street" class="form-control" placeholder="اسم الحارة أو الشارع أو أقرب مسجد" required>
+                </div>
+
+                <div class="form-group">
+                    <label><i class="fas fa-wallet"></i> طريقة الدفع المتاحة:</label>
+                    <div class="payment-methods-container">
+                        <div class="payment-option" style="border-color: #2ecc71; background-color: #e8f8f0;">
+                            <i class="fas fa-mobile-alt"></i>
+                            <div>
+                                <strong>تحويل رقمي (جيب / فلوس / جوالي)</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wallet-details">
+                    <p><i class="fas fa-info-circle"></i> يرجى التحويل إلى حسابنا الموحد في المحافظ الإلكترونية:</p>
+                    <span class="wallet-number">771997041</span>
+                    <input type="text" class="form-control" style="margin-top: 8px;" placeholder="اكتب رقم مرجع العملية أو الحوالة هنا" required>
+                </div>
+
+                <button type="submit" class="submit-btn" style="margin-top: 20px;">
+                    <i class="fas fa-paper-plane"></i> إرسال الطلب وتأكيد التحويل
+                </button>
+
+            </form>
+        </div>
+    </section>
+
+    <script>
+        function showOrderSuccess() {
+            alert("✅ تم استلام طلبك وبانتظار تأكيد إيداع المبلغ المالي!\n\nسيتم مطابقة رقم الحوالة مع الرسائل الواصلة إلى رقمنا 771997041 فوراً.");
+        }
+    </script>
+</body>
+</html>

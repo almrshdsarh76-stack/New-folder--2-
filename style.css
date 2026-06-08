@@ -1,0 +1,372 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap');
+
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    background-color: #fcfcfc;
+    direction: rtl;
+}
+
+.main-header {
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+}
+
+.brand-name {
+    font-size: 1.6rem;
+    color: #2ecc71;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.brand-sub {
+    font-size: 0.85rem;
+    color: #7f8c8d;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-item {
+    text-decoration: none;
+    color: #555;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.nav-item i {
+    color: #2ecc71;
+}
+
+.nav-item:hover, .nav-item.active {
+    color: #ffffff;
+    background-color: #2ecc71;
+}
+
+.nav-item:hover i, .nav-item.active i {
+    color: #ffffff;
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown .nav-item::after {
+    content: ' ▾';
+    font-size: 0.8rem;
+    margin-right: 4px;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: #ffffff;
+    min-width: 270px;
+    box-shadow: 0px 8px 24px rgba(0,0,0,0.12);
+    border-radius: 12px;
+    padding: 10px 0;
+    z-index: 1100;
+    border: 1px solid #eee;
+    margin-top: 5px;
+    max-height: 450px;
+    overflow-y: auto;
+}
+
+.dropdown-content a {
+    color: #333;
+    padding: 12px 20px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.dropdown-content a.item-candy:hover { background-color: #ffeaa7; color: #d35400; }
+.dropdown-content a.item-veg:hover { background-color: #e8f8f0; color: #27ae60; }
+.dropdown-content a.item-fruits:hover { background-color: #fab1a0; color: #e74c3c; }
+.dropdown-content a.item-dairy:hover { background-color: #fff9db; color: #f39c12; }
+.dropdown-content a.item-bakery:hover { background-color: #ffe8cc; color: #e67e22; }
+.dropdown-content a.item-grocery:hover { background-color: #e4f2f1; color: #16a085; }
+.dropdown-content a.item-meats:hover { background-color: #ffdde1; color: #c0392b; }
+.dropdown-content a.item-drinks:hover { background-color: #f3e5f5; color: #8e44ad; }
+.dropdown-content a.item-frozen:hover { background-color: #e1f5fe; color: #2980b9; }
+.dropdown-content a.item-cleaning:hover { background-color: #e0f7fa; color: #00838f; }
+
+.dropdown:hover .dropdown-content {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.cart-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    background-color: #e8f8f0;
+    padding: 10px 20px;
+    border-radius: 50px;
+    color: #2ecc71;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+.cart-btn:hover {
+    background-color: #d1f2de;
+}
+
+.cart-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-wrapper i {
+    font-size: 1.4rem;
+}
+
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background-color: #e74c3c;
+    color: white;
+    font-size: 0.75rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid #ffffff;
+}
+
+.cart-text {
+    font-size: 0.95rem;
+}
+
+.store-section {
+    min-height: 45vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    border-bottom: 1px dashed #e8e8e8;
+}
+
+.section-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    padding: 10px 28px;
+    border-radius: 50px;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+
+#candy .section-title      { background-color: #fff9db; color: #e67e22; border: 1px solid #ffe3a8; }
+#vegetables .section-title { background-color: #e8f8f0; color: #27ae60; border: 1px solid #c3ebd4; }
+#fruits .section-title     { background-color: #ffeceb; color: #e74c3c; border: 1px solid #ffccd0; }
+#dairy .section-title      { background-color: #fffde6; color: #f39c12; border: 1px solid #fef5b5; }
+#bakery .section-title     { background-color: #fff3e6; color: #d35400; border: 1px solid #fcdcb3; }
+#grocery .section-title    { background-color: #e4f2f1; color: #16a085; border: 1px solid #bce2de; }
+#meats .section-title      { background-color: #ffecef; color: #c0392b; border: 1px solid #ffccd5; }
+#drinks .section-title     { background-color: #fafdff; color: #8e44ad; border: 1px solid #e1bee7; }
+#frozen .section-title     { background-color: #e1f5fe; color: #2980b9; border: 1px solid #b3e5fc; }
+#cleaning .section-title   { background-color: #e0f7fa; color: #00838f; border: 1px solid #b2ebf2; }
+
+.delivery-section {
+    background-color: #ffffff;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-bottom: 1px dashed #e8e8e8;
+}
+
+.form-container {
+    background-color: #fcfcfc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 30px;
+    width: 100%;
+    max-width: 550px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.02);
+    margin-top: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #4a5568;
+}
+
+.form-group label i {
+    color: #2ecc71;
+    margin-left: 5px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #334155;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.form-control:focus {
+    border-color: #2ecc71;
+    box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.15);
+}
+
+.payment-methods-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 5px;
+}
+
+.payment-option {
+    background-color: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-option i {
+    font-size: 1.4rem;
+    color: #2ecc71;
+}
+
+.wallet-details {
+    background-color: #fff9db;
+    border: 1px solid #ffe3a8;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: #d35400;
+}
+
+.wallet-number {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #2c3e50;
+    display: block;
+    margin: 5px 0;
+    text-align: center;
+    background: #ffffff;
+    padding: 5px;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e1;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: #2ecc71;
+    color: #ffffff;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.submit-btn:hover {
+    background-color: #27ae60;
+}
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .nav-item {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+    }
+    .dropdown-content {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
